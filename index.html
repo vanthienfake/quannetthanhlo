@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quán Net Thánh Lọ 🖥️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════ SPLASH ══════════════════ -->
+<div id="splash-screen">
+  <div class="splash-bg-anim">
+    <div class="pc-icon">🖥️</div><div class="pc-icon">🖥️</div><div class="pc-icon">🖥️</div>
+    <div class="pc-icon">🖥️</div><div class="pc-icon">🖥️</div><div class="pc-icon">🖥️</div>
+  </div>
+  <div class="splash-content">
+    <div class="splash-logo">🖥️</div>
+    <h1>QUÁN NET<br><span>THÁNH LỌ</span></h1>
+    <p class="splash-sub">Hỗn Loạn 24/7 · Phục Vụ Tận Tâm · Sống Sót Qua Ngày</p>
+    <div class="season-badge-wrap"><div id="current-season-badge">🌸 Mùa Xuân</div></div>
+    <div class="splash-buttons">
+      <button id="btn-new-game" class="btn-primary">🎮 Chơi Mới</button>
+      <button id="btn-continue" class="btn-secondary" style="display:none">▶️ Tiếp Tục</button>
+      <button id="btn-survival" class="btn-danger">💀 Survival</button>
+      <button id="btn-how-to" class="btn-secondary">📖 Hướng Dẫn</button>
+    </div>
+    <div class="splash-highscore" id="splash-highscore"></div>
+    <div id="market-preview"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ HOW TO PLAY ══════════════════ -->
+<div id="howto-screen" class="hidden">
+  <div class="modal-box">
+    <h2>📖 Hướng Dẫn Chơi</h2>
+    <div class="howto-grid">
+      <div class="howto-item"><span>🖱️ Click PC</span><p>Click vào PC bận để thu tiền</p></div>
+      <div class="howto-item"><span>🔧 Sửa</span><p>Click PC đỏ nhấp nháy để sửa</p></div>
+      <div class="howto-item"><span>🍜 Phục vụ</span><p>Click biểu tượng đói để mang đồ</p></div>
+      <div class="howto-item"><span>🚨 Sự cố</span><p>Xử lý banner sự cố ngay lập tức</p></div>
+      <div class="howto-item"><span>🛒 Shop</span><p>Mua PC, đồ ăn, nâng cấp, dịch vụ</p></div>
+      <div class="howto-item"><span>⭐ Rep</span><p>Giữ danh tiếng > 0, đừng để về 0!</p></div>
+    </div>
+    <h3>👥 Loại Khách</h3>
+    <div class="customer-legend">
+      <div>😊 Thường</div><div>😤 Khó tính</div>
+      <div>👶 Trẻ con</div><div>💎 VIP</div>
+      <div>🎮 Pro Gamer</div><div>🧌 Troll</div>
+      <div>👑 Khách quen</div><div>🌸 Cosplay</div>
+    </div>
+    <h3>🌍 Mùa Trong Năm</h3>
+    <div class="event-legend">
+      <div>🌸 Xuân — nhiều khách</div><div>☀️ Hè — trẻ con ào ào</div>
+      <div>🍂 Thu — ổn định</div><div>❄️ Đông — VIP xuất hiện</div>
+    </div>
+    <h3>💀 Survival Mode</h3>
+    <p style="font-size:0.82rem;color:var(--text-dim);margin:0.5rem 0">Sự cố xảy ra liên tục, khách khó tính hơn mỗi ngày. Tồn tại càng lâu càng tốt!</p>
+    <button onclick="hideHowTo()" class="btn-primary" style="width:100%;margin-top:1rem">✅ Đã Hiểu!</button>
+  </div>
+</div>
+
+<!-- ══════════════════ GAME SCREEN ══════════════════ -->
+<div id="game-screen" class="hidden">
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <div class="hud-item gold"><span>💰</span><span id="money-display">0đ</span></div>
+      <div class="hud-item">
+        <span>⭐</span>
+        <div class="rep-bar-wrap"><div id="rep-bar"></div></div>
+        <span id="rep-display">100</span>
+      </div>
+      <div class="hud-item"><span>📊</span>
+        <div class="review-stars" id="hud-stars">★★★★★</div>
+      </div>
+      <div class="hud-item dim"><span>🕐</span><span id="time-display">07:00</span></div>
+      <div class="hud-item dim"><span>📅</span><span id="day-display">Ngày 1</span></div>
+      <div id="peak-badge" class="hidden">⚡ Giờ Cao Điểm</div>
+      <div id="season-badge">🌸 Xuân</div>
+      <div id="survival-badge" class="hidden">💀 SURVIVAL</div>
+    </div>
+    <div class="hud-center">
+      <span id="shop-name">🖥️ QUÁN NET THÁNH LỌ</span>
+    </div>
+    <div class="hud-right">
+      <div class="hud-item dim"><span>👥</span><span id="customers-display">0</span></div>
+      <button id="door-btn" class="hud-btn door-btn" onclick="toggleCafe()">🟢 Mở Cửa</button>
+      <button id="btn-shop" class="hud-btn" onclick="openShop()">🛒 SHOP</button>
+      <button id="btn-staff" class="hud-btn" onclick="openStaff()">👷 STAFF</button>
+      <button id="btn-market" class="hud-btn" onclick="openMarket()">📈 THỊ TRƯỜNG</button>
+      <button id="btn-theme" class="hud-btn">🎨 SKIN</button>
+      <button id="btn-pause" class="hud-btn">⏸️</button>
+    </div>
+  </div>
+
+  <!-- CAFE FLOOR -->
+  <div id="cafe-floor">
+    <div id="cafe-main">
+      <!-- Floor Tabs -->
+      <div id="floor-tabs">
+        <button class="floor-tab active" data-floor="1" onclick="switchFloor(1)">🖥️ Tầng 1 — PC Gaming</button>
+        <button class="floor-tab locked" data-floor="2" onclick="switchFloor(2)" id="floor2-tab">🎱 Tầng 2 — Bida <span class="floor-lock-badge">🔒 500,000đ</span></button>
+        <button class="floor-tab locked" data-floor="3" onclick="switchFloor(3)" id="floor3-tab">👑 Tầng 3 — VIP Lounge <span class="floor-lock-badge">🔒 1,000,000đ</span></button>
+        <div id="edit-mode-btn" class="floor-edit-btn" onclick="toggleEditMode()" title="Kéo thả PC">🔧 Sắp Xếp PC</div>
+      </div>
+
+      <!-- FLOOR 1: PC Gaming (free placement) -->
+      <div id="floor-1" class="floor-content active-floor">
+        <div id="cafe-interior">
+          <!-- Free-placement PC area -->
+          <div id="pc-free-area"></div>
+          <!-- Sprite canvas overlay -->
+          <canvas id="sprite-canvas"></canvas>
+          <!-- Pet corner -->
+          <div id="pet-corner" class="hidden">
+            <div id="pet-avatar">🐱</div>
+            <div id="pet-name">Mồn Lèo</div>
+            <div id="pet-mood">😸</div>
+          </div>
+          <!-- Companion zone -->
+          <div id="companion-zone" class="hidden">
+            <div id="companion-list"></div>
+          </div>
+          <div id="front-desk">
+            <div id="owner-avatar">👨‍💼</div>
+            <div id="desk-label">Quầy Thu Ngân</div>
+            <div id="sitinhbar" class="hidden"><span>🥤</span><span>Si Tình</span></div>
+          </div>
+          <div id="edit-hint" class="hidden">✋ Kéo PC đến vị trí muốn đặt</div>
+        </div>
+      </div>
+
+      <!-- FLOOR 2: Billiard Room -->
+      <div id="floor-2" class="floor-content hidden">
+        <div id="billiard-room">
+          <canvas id="billiard-canvas"></canvas>
+          <div id="billiard-tables"></div>
+          <div id="billiard-queue"></div>
+        </div>
+      </div>
+
+      <!-- FLOOR 3: VIP Lounge -->
+      <div id="floor-3" class="floor-content hidden">
+        <div id="vip-lounge">
+          <canvas id="vip-canvas"></canvas>
+          <div id="vip-areas"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="side-panel">
+      <div id="waiting-area">
+        <div id="waiting-label">🪑 Khu Chờ</div>
+        <div id="waiting-queue"></div>
+      </div>
+      <!-- Market ticker -->
+      <div id="market-ticker">
+        <div id="market-ticker-label">📈 Thị Trường</div>
+        <div id="market-items"></div>
+      </div>
+      <!-- Review feed -->
+      <div id="review-feed">
+        <div id="review-label">⭐ Đánh Giá</div>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT BANNER -->
+  <div id="event-banner" class="hidden">
+    <div id="event-content">
+      <span id="event-icon"></span>
+      <div id="event-body">
+        <div id="event-name"></div>
+        <div id="event-text"></div>
+      </div>
+      <button id="event-resolve-btn">Xử lý!</button>
+    </div>
+    <div id="event-timer-bar"><div id="event-timer-fill"></div></div>
+  </div>
+
+  <!-- NPC QUEST POPUP -->
+  <div id="quest-popup" class="hidden">
+    <div class="quest-inner">
+      <div id="quest-npc-emoji"></div>
+      <div id="quest-body">
+        <div id="quest-npc-name"></div>
+        <div id="quest-desc"></div>
+      </div>
+      <button id="quest-accept-btn" class="btn-primary">✅ Nhận</button>
+      <button id="quest-skip-btn" class="btn-secondary">❌ Bỏ</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div id="notif-container"></div>
+
+  <!-- SHOP PANEL -->
+  <div id="shop-panel" class="hidden">
+    <div class="panel-header">
+      <h2>🛒 Shop Nâng Cấp</h2>
+      <button onclick="closeShop()">✕</button>
+    </div>
+    <div class="shop-tabs">
+      <button class="shop-tab active" data-tab="pcs">🖥️ PC</button>
+      <button class="shop-tab" data-tab="food">🍜 Đồ Ăn</button>
+      <button class="shop-tab" data-tab="drink">🥤 Đồ Uống</button>
+      <button class="shop-tab" data-tab="upgrade">⬆️ Nâng Cấp</button>
+      <button class="shop-tab" data-tab="service">🌸 Dịch Vụ</button>
+      <button class="shop-tab" data-tab="deco">🎨 Trang Trí</button>
+      <button class="shop-tab" data-tab="expand">🏗️ Mở Rộng</button>
+    </div>
+    <div id="shop-content"></div>
+  </div>
+
+  <!-- STAFF PANEL -->
+  <div id="staff-panel" class="hidden">
+    <div class="panel-header">
+      <h2>👷 Quản Lý Nhân Viên</h2>
+      <button onclick="closeStaff()">✕</button>
+    </div>
+    <div id="staff-content"></div>
+  </div>
+
+  <!-- MARKET PANEL -->
+  <div id="market-panel" class="hidden">
+    <div class="panel-header">
+      <h2>📈 Thị Trường Thiết Bị</h2>
+      <button onclick="closeMarket()">✕</button>
+    </div>
+    <div id="market-content"></div>
+  </div>
+
+  <!-- REVIEW PANEL -->
+  <div id="review-panel" class="hidden">
+    <div class="panel-header">
+      <h2>⭐ Thanh Đánh Giá</h2>
+      <button onclick="document.getElementById('review-panel').classList.add('hidden')">✕</button>
+    </div>
+    <div id="review-panel-content"></div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pause-overlay" class="hidden">
+    <div class="modal-box" style="text-align:center;max-width:300px">
+      <h2>⏸️ Tạm Dừng</h2>
+      <button onclick="resumeGame()" class="btn-primary" style="display:block;width:100%;margin-bottom:0.6rem">▶️ Tiếp Tục</button>
+      <button onclick="openShop()" class="btn-secondary" style="display:block;width:100%;margin-bottom:0.6rem">🛒 Shop</button>
+      <button onclick="goToMenu()" class="btn-secondary" style="display:block;width:100%">🏠 Menu</button>
+    </div>
+  </div>
+
+  <!-- SPEED CONTROLS -->
+  <div id="speed-ctrl">
+    <button onclick="setSpeed(1)" id="sp1" class="sp-btn active">1x</button>
+    <button onclick="setSpeed(2)" id="sp2" class="sp-btn">2x</button>
+    <button onclick="setSpeed(3)" id="sp3" class="sp-btn">3x</button>
+  </div>
+
+</div><!-- /game-screen -->
+
+<!-- THEME PANEL -->
+<div id="theme-panel" class="hidden">
+  <div class="modal-box" style="max-width:360px;text-align:center">
+    <h2>🎨 Chọn Giao Diện</h2>
+    <div class="theme-grid">
+      <div class="theme-card" data-theme="default" onclick="applyTheme('default')">
+        <div class="theme-preview default-preview">🖥️</div>
+        <div class="theme-name">🌌 Mặc Định</div>
+      </div>
+      <div class="theme-card" data-theme="retro" onclick="applyTheme('retro')">
+        <div class="theme-preview retro-preview">👾</div>
+        <div class="theme-name">👾 8-Bit Retro</div>
+      </div>
+      <div class="theme-card" data-theme="cyberpunk" onclick="applyTheme('cyberpunk')">
+        <div class="theme-preview cyber-preview">⚡</div>
+        <div class="theme-name">⚡ Cyberpunk</div>
+      </div>
+      <div class="theme-card" data-theme="vietnam" onclick="applyTheme('vietnam')">
+        <div class="theme-preview vn-preview">🥢</div>
+        <div class="theme-name">🇻🇳 Cổ Điển VN</div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;font-size:.75rem;color:var(--text-dim)" id="bgm-status">🎵 Đang phát nhạc nền...</div>
+    <div style="display:flex;gap:.5rem;justify-content:center;margin-top:.7rem">
+      <button onclick="toggleBGM()" class="btn-secondary" style="font-size:.8rem;padding:.4rem .9rem" id="bgm-toggle-btn">🔇 Tắt Nhạc</button>
+      <button onclick="document.getElementById('theme-panel').classList.add('hidden')" class="btn-primary" style="font-size:.8rem;padding:.4rem .9rem">✅ Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ GAME OVER ══════════════════ -->
+<div id="gameover-screen" class="hidden">
+  <div class="modal-box gameover-box">
+    <div class="go-icon">💀</div>
+    <h2>GAME OVER</h2>
+    <p id="go-reason"></p>
+    <div class="go-stats" id="go-stats"></div>
+    <div id="go-regular-customers"></div>
+    <button onclick="startNewGame()" class="btn-primary" style="display:block;margin-bottom:0.6rem">🔄 Chơi Lại</button>
+    <button onclick="goToMenu()" class="btn-secondary" style="display:block">🏠 Menu</button>
+  </div>
+</div>
+
+<!-- ══════════════════ DAY COMPLETE ══════════════════ -->
+<div id="day-complete-screen" class="hidden">
+  <div class="modal-box day-box">
+    <div class="day-icon" id="day-icon">🌟</div>
+    <h2 id="day-complete-title">Kết Thúc Ngày!</h2>
+    <div id="day-summary"></div>
+    <div id="day-market-change"></div>
+    <button id="btn-next-day" class="btn-primary" style="display:block;width:100%">▶️ Ngày Tiếp Theo</button>
+  </div>
+</div>
+
+<audio id="sfx-coin" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAA..." preload="auto"></audio>
+
+<script src="game.js"></script>
+<script src="game-extra.js"></script>
+<script src="game-visuals.js"></script>
+<script src="game-floor.js"></script>
+</body>
+</html>
